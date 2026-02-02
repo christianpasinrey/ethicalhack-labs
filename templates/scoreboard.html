@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Scoreboard - EthicalHack Labs{% endblock %}
+{% block content %}
+<h2 class="terminal-header mb-4"><i class="fas fa-trophy me-2"></i>Scoreboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="terminal-box text-center">
+            <h1 class="terminal-header display-3">{{ found_count }}</h1>
+            <p class="text-secondary">Flags Captured</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="terminal-box text-center">
+            <h1 class="display-3" style="color: var(--hacker-red);">{{ total_flags }}</h1>
+            <p class="text-secondary">Total Flags</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="terminal-box text-center">
+            <h1 class="display-3" style="color: #ffc107;">
+                {% if total_flags > 0 %}{{ ((found_count / total_flags) * 100)|int }}%{% else %}0%{% endif %}
+            </h1>
+            <p class="text-secondary">Completion</p>
+        </div>
+    </div>
+</div>
+
+<!-- Progress bar -->
+<div class="progress mb-5" style="height: 25px; background: #222; border-radius: 12px;">
+    <div class="progress-bar bg-success" style="width: {% if total_flags > 0 %}{{ (found_count / total_flags) * 100 }}{% else %}0{% endif %}%; border-radius: 12px;">
+        {{ found_count }}/{{ total_flags }}
+    </div>
+</div>
+
+<!-- Captured flags -->
+{% if flags_found %}
+<h4 class="terminal-header mb-3"><i class="fas fa-flag me-2"></i>Captured Flags</h4>
+<div class="table-responsive">
+    <table class="table hack-table">
+        <thead>
+            <tr><th>Flag</th><th>Challenge</th><th>Name</th></tr>
+        </thead>
+        <tbody>
+            {% for flag, info in flags_found.items() %}
+            <tr>
+                <td><code style="color: var(--hacker-green);">{{ flag }}</code></td>
+                <td>{{ info.challenge }}</td>
+                <td>{{ info.name }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="terminal-box text-center">
+    <p class="text-secondary mb-0"><i class="fas fa-search me-2"></i>No flags captured yet. Start hacking!</p>
+</div>
+{% endif %}
+{% endblock %}

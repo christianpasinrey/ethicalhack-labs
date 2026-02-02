@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Command Injection - Ping{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/cmdi" style="color: var(--hacker-green);">Command Injection</a></li>
+        <li class="breadcrumb-item active">Ping Utility</li>
+    </ol>
+</nav>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header mb-3"><i class="fas fa-wifi me-2"></i>Network Ping Tool</h4>
+            <p class="text-secondary">Check if a host is reachable on the network.</p>
+            <form method="POST" class="vuln-form">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" style="background: var(--hacker-gray); border-color: #333; color: var(--hacker-green);">$</span>
+                    <input type="text" name="host" class="form-control" value="{{ host }}" placeholder="Enter hostname or IP (e.g., 8.8.8.8)">
+                    <button class="btn btn-hack" type="submit"><i class="fas fa-paper-plane me-1"></i>Ping</button>
+                </div>
+            </form>
+            {% if output %}
+            <div class="terminal-box mt-3">
+                <pre>{{ output }}</pre>
+            </div>
+            {% endif %}
+        </div>
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-code me-2"></i>Executed: <code>ping -c 2 $input</code></small>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Broken Authentication - EthicalHack Labs{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <span class="challenge-icon me-3">🔐</span>
+    <div>
+        <h2 class="terminal-header mb-0">Broken Authentication</h2>
+        <span class="badge bg-warning text-dark">Medium</span> <span class="badge bg-secondary">Web</span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-8">
+        <div class="terminal-box mb-4">
+            <h5 class="terminal-header"><i class="fas fa-bullseye me-2"></i>Objectives</h5>
+            <ul class="objective-list list-unstyled mt-3">
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Login as admin without knowing the password</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Forge a valid JWT token with admin privileges</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Exploit the password reset mechanism</li>
+            </ul>
+        </div>
+        <div class="card card-challenge p-4 mb-4">
+            <h5><i class="fas fa-door-open me-2"></i>Challenge Endpoints</h5>
+            <div class="mt-3">
+                <a href="/challenge/auth/login" class="btn btn-hack me-2 mb-2"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+                <a href="/challenge/auth/dashboard" class="btn btn-hack me-2 mb-2"><i class="fas fa-tachometer-alt me-1"></i>Dashboard</a>
+                <a href="/challenge/auth/reset" class="btn btn-hack mb-2"><i class="fas fa-key me-1"></i>Password Reset</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-challenge p-4">
+            <h5 class="terminal-header"><i class="fas fa-lightbulb me-2"></i>Hints</h5>
+            <div class="hint-box mt-3"><small>JWT uses the "none" algorithm vulnerability</small></div>
+            <div class="hint-box"><small>Decode the JWT at <code>jwt.io</code></small></div>
+            <div class="hint-box"><small>The reset token is predictable: <code>md5(username:reset:2024)</code></small></div>
+            <hr style="border-color: #333;">
+            <button class="btn btn-submit-flag w-100" data-bs-toggle="modal" data-bs-target="#flagModal">
+                <i class="fas fa-flag me-1"></i>Submit Flag
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

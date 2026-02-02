@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Crypto - Base64{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/crypto" style="color: var(--hacker-green);">Crypto</a></li>
+        <li class="breadcrumb-item active">Base64</li>
+    </ol>
+</nav>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header mb-3"><i class="fas fa-code me-2"></i>Encrypted Secret Message</h4>
+            <p class="text-secondary">Our security team encrypted this top-secret message. Can you decode it?</p>
+            <div class="terminal-box mt-3">
+                <pre>{{ encoded }}</pre>
+            </div>
+            <form class="vuln-form mt-4" onsubmit="verifyAnswer(event, 'base64')">
+                <div class="input-group">
+                    <input type="text" id="base64-answer" class="form-control flag-input" placeholder="Decoded message...">
+                    <button class="btn btn-hack" type="submit"><i class="fas fa-check me-1"></i>Verify</button>
+                </div>
+                <div id="base64-result" class="mt-2"></div>
+            </form>
+        </div>
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-lightbulb me-2"></i>Hint: <code>echo "encoded_string" | base64 -d</code></small>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function verifyAnswer(e, challenge) {
+    e.preventDefault();
+    const answer = document.getElementById(challenge + '-answer').value;
+    fetch('/challenge/crypto/verify', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `answer=${encodeURIComponent(answer)}&challenge=${challenge}`
+    })
+    .then(r => r.json())
+    .then(data => {
+        const div = document.getElementById(challenge + '-result');
+        div.innerHTML = data.success
+            ? `<div class="alert alert-success">${data.message}</div>`
+            : `<div class="alert alert-danger">${data.message}</div>`;
+    });
+}
+</script>
+{% endblock %}

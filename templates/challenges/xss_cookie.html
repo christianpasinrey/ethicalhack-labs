@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}XSS - Cookie Challenge{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/xss" style="color: var(--hacker-green);">XSS</a></li>
+        <li class="breadcrumb-item active">Cookie Stealer</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header mb-3"><i class="fas fa-cookie-bite me-2"></i>Admin Session</h4>
+            <p class="text-secondary">This page simulates an admin session. The flag is stored in a cookie.</p>
+            <p class="text-secondary">Your objective: Read the cookie value to get the flag.</p>
+
+            <div class="terminal-box mt-3">
+                <pre>$ hint: Open your browser's Developer Tools (F12)
+$ hint: Go to Console tab
+$ hint: Type: document.cookie
+$ hint: Or check Application > Cookies</pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

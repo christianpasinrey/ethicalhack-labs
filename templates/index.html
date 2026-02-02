@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}EthicalHack Labs - Dashboard{% endblock %}
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="terminal-header glow-text display-4 mb-3">
+        <i class="fas fa-terminal me-2"></i>EthicalHack Labs
+    </h1>
+    <p class="lead text-secondary typing">Practice ethical hacking in a safe, isolated environment</p>
+    <div class="row justify-content-center mt-4">
+        <div class="col-auto">
+            <span class="badge bg-success fs-6 me-2"><i class="fas fa-crosshairs me-1"></i>{{ challenges|length }} Challenges</span>
+            <span class="badge bg-danger fs-6 me-2"><i class="fas fa-flag me-1"></i>{{ challenges|map(attribute='flags')|sum }} Flags</span>
+            <span class="badge bg-warning text-dark fs-6"><i class="fas fa-layer-group me-1"></i>3 Difficulty Levels</span>
+        </div>
+    </div>
+</div>
+
+<!-- Flag submission bar -->
+<div class="row justify-content-center mb-5">
+    <div class="col-md-8">
+        <div class="input-group">
+            <span class="input-group-text" style="background: var(--hacker-gray); border-color: #333; color: var(--hacker-green);">
+                <i class="fas fa-flag"></i>
+            </span>
+            <input type="text" id="quickFlag" class="form-control flag-input" placeholder="Got a flag? Submit it here: FLAG{...}">
+            <button class="btn btn-submit-flag" onclick="document.getElementById('flagInput').value=document.getElementById('quickFlag').value; submitFlag();">
+                Submit Flag
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Challenge Cards -->
+<div class="row g-4">
+    {% for ch in challenges %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card card-challenge h-100 p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="challenge-icon">{{ ch.icon }}</span>
+                <span class="badge badge-difficulty" style="background: {{ ch.difficulty_color }}">{{ ch.difficulty }}</span>
+            </div>
+            <h4 class="terminal-header mb-2">{{ ch.name }}</h4>
+            <span class="badge bg-secondary mb-3" style="width: fit-content;">{{ ch.category }}</span>
+            <p class="text-secondary mb-3 flex-grow-1">{{ ch.description }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted"><i class="fas fa-flag me-1"></i>{{ ch.flags }} flags</small>
+                <a href="{{ ch.url }}" class="btn btn-hack btn-sm">
+                    <i class="fas fa-play me-1"></i>START
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- How to play -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="terminal-box">
+            <h4 class="terminal-header mb-3"><i class="fas fa-info-circle me-2"></i>How to Play</h4>
+            <pre>
+$ Welcome to EthicalHack Labs!
+
+1. Choose a challenge from the dashboard
+2. Read the objectives and hints
+3. Exploit the vulnerabilities to find hidden flags
+4. Submit flags in the format: FLAG{...}
+5. Track your progress on the scoreboard
+
+$ Tools you might need:
+  - Browser Developer Tools (F12)
+  - Burp Suite / OWASP ZAP
+  - curl / wget
+  - sqlmap (for SQL injection)
+  - Any scripting language (Python, etc.)
+
+$ Remember: This is a SAFE environment for learning.
+  All vulnerabilities are INTENTIONAL.
+  Happy hacking! _
+            </pre>
+        </div>
+    </div>
+</div>
+{% endblock %}

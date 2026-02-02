@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}XSS - EthicalHack Labs{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <span class="challenge-icon me-3">🔓</span>
+    <div>
+        <h2 class="terminal-header mb-0">Cross-Site Scripting (XSS)</h2>
+        <span class="badge bg-success">Easy</span> <span class="badge bg-secondary">Web</span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="terminal-box mb-4">
+            <h5 class="terminal-header"><i class="fas fa-bullseye me-2"></i>Objectives</h5>
+            <ul class="objective-list list-unstyled mt-3">
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Trigger a reflected XSS via the search parameter</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Store a persistent XSS in the guestbook</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Steal the admin cookie using XSS</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Bypass the basic XSS filter</li>
+            </ul>
+        </div>
+        <div class="card card-challenge p-4 mb-4">
+            <h5><i class="fas fa-door-open me-2"></i>Challenge Endpoints</h5>
+            <div class="mt-3">
+                <a href="/challenge/xss/search" class="btn btn-hack me-2 mb-2"><i class="fas fa-search me-1"></i>Search (Reflected)</a>
+                <a href="/challenge/xss/guestbook" class="btn btn-hack me-2 mb-2"><i class="fas fa-book me-1"></i>Guestbook (Stored)</a>
+                <a href="/challenge/xss/filtered" class="btn btn-hack me-2 mb-2"><i class="fas fa-filter me-1"></i>Filtered XSS</a>
+                <a href="/challenge/xss/cookie" class="btn btn-hack mb-2"><i class="fas fa-cookie-bite me-1"></i>Cookie Stealer</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-challenge p-4">
+            <h5 class="terminal-header"><i class="fas fa-lightbulb me-2"></i>Hints</h5>
+            <div class="hint-box mt-3"><small>Try <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></small></div>
+            <div class="hint-box"><small>Event handlers: <code>onerror</code>, <code>onload</code>, <code>onfocus</code></small></div>
+            <div class="hint-box"><small>Check cookies with <code>document.cookie</code></small></div>
+            <hr style="border-color: #333;">
+            <button class="btn btn-submit-flag w-100" data-bs-toggle="modal" data-bs-target="#flagModal">
+                <i class="fas fa-flag me-1"></i>Submit Flag
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Auth - Reset Confirm{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        {% if success %}
+        <div class="card card-challenge p-4 text-center">
+            <h4 class="terminal-header"><i class="fas fa-check-circle me-2"></i>Password Reset Successful!</h4>
+            <p class="text-secondary mt-3">Password for <strong>{{ username }}</strong> has been reset.</p>
+            <p>New temporary password: <code>hacked123</code></p>
+            <a href="/challenge/auth/login" class="btn btn-hack mt-2">Go to Login</a>
+        </div>
+        {% else %}
+        <div class="card card-challenge p-4 text-center">
+            <h4 style="color: var(--hacker-red);"><i class="fas fa-times-circle me-2"></i>Invalid Reset Token</h4>
+            <p class="text-secondary mt-3">The reset token is invalid or has expired.</p>
+            <a href="/challenge/auth/reset" class="btn btn-hack mt-2">Try Again</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

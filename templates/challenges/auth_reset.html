@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Auth - Password Reset{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/auth" style="color: var(--hacker-green);">Broken Auth</a></li>
+        <li class="breadcrumb-item active">Password Reset</li>
+    </ol>
+</nav>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header mb-4"><i class="fas fa-key me-2"></i>Password Reset</h4>
+            <form method="POST" class="vuln-form">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+                <button type="submit" class="btn btn-hack w-100"><i class="fas fa-envelope me-1"></i>Send Reset Link</button>
+            </form>
+            {% if message %}
+            <div class="result-box success mt-3">
+                <small style="color: var(--hacker-green);">{{ message }}</small>
+            </div>
+            {% endif %}
+        </div>
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-lightbulb me-2"></i>The reset token is: <code>md5("username:reset:2024")</code></small>
+        </div>
+    </div>
+</div>
+{% endblock %}

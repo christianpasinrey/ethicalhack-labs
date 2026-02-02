@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}IDOR - EthicalHack Labs{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <span class="challenge-icon me-3">🆔</span>
+    <div>
+        <h2 class="terminal-header mb-0">Insecure Direct Object Reference (IDOR)</h2>
+        <span class="badge bg-success">Easy</span> <span class="badge bg-secondary">Web</span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-8">
+        <div class="terminal-box mb-4">
+            <h5 class="terminal-header"><i class="fas fa-bullseye me-2"></i>Objectives</h5>
+            <ul class="objective-list list-unstyled mt-3">
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Access other users' profiles by changing the ID</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Find private user data and secrets</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Use the API endpoint to get more data</li>
+            </ul>
+        </div>
+        <div class="card card-challenge p-4 mb-4">
+            <h5><i class="fas fa-door-open me-2"></i>Your Profile</h5>
+            <p class="text-secondary">You are logged in as user #1 (publicuser)</p>
+            <div class="mt-3">
+                <a href="/challenge/idor/profile/1" class="btn btn-hack me-2 mb-2"><i class="fas fa-user me-1"></i>My Profile</a>
+                <a href="/api/user/1" class="btn btn-hack mb-2"><i class="fas fa-code me-1"></i>API: /api/user/1</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-challenge p-4">
+            <h5 class="terminal-header"><i class="fas fa-lightbulb me-2"></i>Hints</h5>
+            <div class="hint-box mt-3"><small>User IDs are sequential: 1, 2, 3, 4, 5...</small></div>
+            <div class="hint-box"><small>The API at <code>/api/user/ID</code> returns JSON with all fields</small></div>
+            <div class="hint-box"><small>Private profiles still have accessible API endpoints</small></div>
+            <hr style="border-color: #333;">
+            <button class="btn btn-submit-flag w-100" data-bs-toggle="modal" data-bs-target="#flagModal">
+                <i class="fas fa-flag me-1"></i>Submit Flag
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

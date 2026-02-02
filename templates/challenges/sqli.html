@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}SQL Injection - EthicalHack Labs{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <span class="challenge-icon me-3">💉</span>
+    <div>
+        <h2 class="terminal-header mb-0">SQL Injection</h2>
+        <span class="badge bg-success">Easy</span> <span class="badge bg-secondary">Web</span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="terminal-box mb-4">
+            <h5 class="terminal-header"><i class="fas fa-bullseye me-2"></i>Objectives</h5>
+            <ul class="objective-list list-unstyled mt-3">
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Bypass the login form authentication</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Extract all usernames and passwords</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Find hidden flags in the database</li>
+                <li><i class="fas fa-circle-dot me-2" style="color: var(--hacker-red);"></i>Dump the secret_credentials table</li>
+            </ul>
+        </div>
+
+        <div class="card card-challenge p-4 mb-4">
+            <h5><i class="fas fa-door-open me-2"></i>Challenge Endpoints</h5>
+            <div class="mt-3">
+                <a href="/challenge/sqli/login" class="btn btn-hack me-2 mb-2">
+                    <i class="fas fa-sign-in-alt me-1"></i>Login Form
+                </a>
+                <a href="/challenge/sqli/search" class="btn btn-hack mb-2">
+                    <i class="fas fa-search me-1"></i>Product Search
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-challenge p-4">
+            <h5 class="terminal-header"><i class="fas fa-lightbulb me-2"></i>Hints</h5>
+            <div class="hint-box mt-3">
+                <small>Try classic payloads like <code>' OR '1'='1</code></small>
+            </div>
+            <div class="hint-box">
+                <small>UNION SELECT can combine results from different tables</small>
+            </div>
+            <div class="hint-box">
+                <small><code>information_schema.tables</code> lists all tables in the database</small>
+            </div>
+            <hr style="border-color: #333;">
+            <button class="btn btn-submit-flag w-100" data-bs-toggle="modal" data-bs-target="#flagModal">
+                <i class="fas fa-flag me-1"></i>Submit Flag
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

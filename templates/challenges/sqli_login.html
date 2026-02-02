@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}SQL Injection - Login{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/sqli" style="color: var(--hacker-green);">SQL Injection</a></li>
+        <li class="breadcrumb-item active">Login Form</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header text-center mb-4"><i class="fas fa-lock me-2"></i>Secure Login Portal</h4>
+            <form method="POST" class="vuln-form">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="text" name="password" class="form-control" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-hack w-100"><i class="fas fa-sign-in-alt me-2"></i>Login</button>
+            </form>
+
+            {% if error %}
+            <div class="result-box error mt-3">
+                <i class="fas fa-exclamation-triangle me-2" style="color: var(--hacker-red);"></i>{{ error }}
+            </div>
+            {% endif %}
+
+            {% if result %}
+            <div class="result-box success mt-3">
+                <h5 class="terminal-header"><i class="fas fa-check-circle me-2"></i>Login Successful!</h5>
+                <div class="table-responsive mt-2">
+                    <table class="table table-sm hack-table">
+                        <thead>
+                            <tr>
+                                {% for key in result[0].keys() %}
+                                <th>{{ key }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in result %}
+                            <tr>
+                                {% for val in row.values() %}
+                                <td>{{ val }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-code me-2"></i>Behind the scenes: <code>SELECT * FROM users WHERE username='$input' AND password='$input'</code></small>
+        </div>
+    </div>
+</div>
+{% endblock %}

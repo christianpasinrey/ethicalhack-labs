@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}SQL Injection - Product Search{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/sqli" style="color: var(--hacker-green);">SQL Injection</a></li>
+        <li class="breadcrumb-item active">Product Search</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header mb-4"><i class="fas fa-search me-2"></i>Product Search</h4>
+            <form method="GET" class="vuln-form">
+                <div class="input-group mb-3">
+                    <input type="text" name="q" class="form-control" value="{{ query }}" placeholder="Search products...">
+                    <button class="btn btn-hack" type="submit"><i class="fas fa-search"></i></button>
+                </div>
+            </form>
+
+            {% if error %}
+            <div class="result-box error">
+                <pre style="color: var(--hacker-red);">{{ error }}</pre>
+            </div>
+            {% endif %}
+
+            {% if results %}
+            <div class="table-responsive">
+                <table class="table hack-table">
+                    <thead>
+                        <tr>
+                            {% for key in results[0].keys() %}
+                            <th>{{ key }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in results %}
+                        <tr>
+                            {% for val in row.values() %}
+                            <td>{{ val }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% elif query %}
+            <p class="text-secondary">No products found for "{{ query }}"</p>
+            {% endif %}
+        </div>
+
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-code me-2"></i>Query: <code>SELECT ... FROM products WHERE name LIKE '%$input%'</code></small>
+        </div>
+        <div class="hint-box">
+            <small><i class="fas fa-lightbulb me-2"></i>Try: <code>' UNION SELECT 1,2,3,4,5-- -</code> to test column count</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

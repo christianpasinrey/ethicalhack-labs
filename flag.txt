@@ -1,0 +1,4 @@
+FLAG{c0mm4nd_1nj3ct10n_r00t}
+
+Congratulations! You found the command injection flag!
+This file was hidden on the server filesystem.

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Command Injection - DNS Lookup{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/cmdi" style="color: var(--hacker-green);">Command Injection</a></li>
+        <li class="breadcrumb-item active">DNS Lookup</li>
+    </ol>
+</nav>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header mb-3"><i class="fas fa-globe me-2"></i>DNS Lookup Tool</h4>
+            <p class="text-secondary">Resolve a domain name to its IP address. <em>(Semicolons are filtered!)</em></p>
+            <form method="POST" class="vuln-form">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" style="background: var(--hacker-gray); border-color: #333; color: var(--hacker-green);">$</span>
+                    <input type="text" name="domain" class="form-control" value="{{ domain }}" placeholder="Enter domain (e.g., google.com)">
+                    <button class="btn btn-hack" type="submit"><i class="fas fa-paper-plane me-1"></i>Lookup</button>
+                </div>
+            </form>
+            {% if output %}
+            <div class="terminal-box mt-3">
+                <pre>{{ output }}</pre>
+            </div>
+            {% endif %}
+        </div>
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-shield-halved me-2"></i>Filter: Semicolons (<code>;</code>) are removed. But what about <code>|</code> or <code>&&</code>?</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

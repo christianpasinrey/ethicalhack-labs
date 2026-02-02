@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Auth - Login{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/auth" style="color: var(--hacker-green);">Broken Auth</a></li>
+        <li class="breadcrumb-item active">Login</li>
+    </ol>
+</nav>
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header text-center mb-4"><i class="fas fa-user-shield me-2"></i>Secure Portal</h4>
+            <form method="POST" class="vuln-form">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-hack w-100"><i class="fas fa-sign-in-alt me-2"></i>Login</button>
+            </form>
+            {% if error %}
+            <div class="result-box error mt-3">
+                <i class="fas fa-exclamation-triangle me-2" style="color: var(--hacker-red);"></i>{{ error }}
+            </div>
+            {% endif %}
+            <hr style="border-color: #333;">
+            <div class="text-center">
+                <a href="/challenge/auth/reset" style="color: var(--hacker-green);">Forgot password?</a>
+            </div>
+        </div>
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-user me-2"></i>Known user: <code>guest</code> / <code>guest</code></small>
+        </div>
+    </div>
+</div>
+{% endblock %}

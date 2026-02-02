@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}XSS - Filtered{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/xss" style="color: var(--hacker-green);">XSS</a></li>
+        <li class="breadcrumb-item active">Filtered XSS</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header mb-3"><i class="fas fa-filter me-2"></i>Filtered Search</h4>
+            <p class="text-secondary">This search has a basic XSS filter. Can you bypass it?</p>
+            <form method="GET" class="vuln-form">
+                <div class="input-group mb-3">
+                    <input type="text" name="q" class="form-control" value="" placeholder="Search (filtered)...">
+                    <button class="btn btn-hack" type="submit"><i class="fas fa-search"></i></button>
+                </div>
+            </form>
+
+            {% if query %}
+            <p class="text-secondary">Results for: {{ query|safe }}</p>
+            {% endif %}
+        </div>
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-shield-halved me-2"></i>Filter: <code>&lt;script&gt;</code> and <code>&lt;/script&gt;</code> tags are removed</small>
+        </div>
+        <div class="hint-box">
+            <small><i class="fas fa-lightbulb me-2"></i>Hint: <code>&lt;img src=x onerror=alert(1)&gt;</code> doesn't use script tags</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

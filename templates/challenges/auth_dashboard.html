@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Auth - Dashboard{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/auth" style="color: var(--hacker-green);">Broken Auth</a></li>
+        <li class="breadcrumb-item active">Dashboard</li>
+    </ol>
+</nav>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% elif user %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card card-challenge p-4 mb-4">
+            <h4 class="terminal-header mb-3">
+                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                {% if is_admin %}
+                <span class="badge bg-danger ms-2">ADMIN</span>
+                {% endif %}
+            </h4>
+            <div class="result-box">
+                <p><strong>Username:</strong> {{ user.username }}</p>
+                <p><strong>Role:</strong> {{ user.role }}</p>
+                <p><strong>User ID:</strong> {{ user.user_id }}</p>
+            </div>
+
+            {% if is_admin and flag %}
+            <div class="result-box success mt-3">
+                <h5 class="terminal-header"><i class="fas fa-trophy me-2"></i>Admin Access Achieved!</h5>
+                <p class="mb-0">Flag: <code style="color: var(--hacker-green); font-size: 1.2rem;">{{ flag }}</code></p>
+            </div>
+            {% elif not is_admin %}
+            <div class="result-box mt-3">
+                <p class="text-secondary mb-0"><i class="fas fa-lock me-2"></i>Admin panel is restricted. You need admin role to see the flag.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-challenge p-4">
+            <h5 class="terminal-header"><i class="fas fa-cookie me-2"></i>Your JWT Token</h5>
+            <div class="terminal-box mt-3" style="word-break: break-all;">
+                <small id="jwtToken"></small>
+            </div>
+            <div class="hint-box mt-3">
+                <small>Decode this at jwt.io and try changing the role to "admin" using the "none" algorithm</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Display the JWT token from cookies
+    const cookies = document.cookie.split(';');
+    for (let c of cookies) {
+        c = c.trim();
+        if (c.startsWith('auth_token=')) {
+            document.getElementById('jwtToken').textContent = c.substring('auth_token='.length);
+        }
+    }
+</script>
+{% endblock %}

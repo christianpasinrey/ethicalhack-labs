@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EthicalHack Labs{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --hacker-green: #00ff41;
+            --hacker-dark: #0a0a0a;
+            --hacker-gray: #1a1a2e;
+            --hacker-blue: #16213e;
+            --hacker-accent: #0f3460;
+            --hacker-red: #e94560;
+        }
+        body {
+            background-color: var(--hacker-dark);
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(135deg, var(--hacker-gray), var(--hacker-blue)) !important;
+            border-bottom: 2px solid var(--hacker-green);
+            box-shadow: 0 2px 20px rgba(0, 255, 65, 0.2);
+        }
+        .navbar-brand {
+            color: var(--hacker-green) !important;
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+        }
+        .nav-link {
+            color: #aaa !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--hacker-green) !important;
+        }
+        .terminal-header {
+            color: var(--hacker-green);
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+        .card-challenge {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .card-challenge:hover {
+            border-color: var(--hacker-green);
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.15);
+            transform: translateY(-3px);
+        }
+        .badge-difficulty {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .btn-hack {
+            background: transparent;
+            border: 2px solid var(--hacker-green);
+            color: var(--hacker-green);
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .btn-hack:hover {
+            background: var(--hacker-green);
+            color: var(--hacker-dark);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+        }
+        .btn-submit-flag {
+            background: var(--hacker-red);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .btn-submit-flag:hover {
+            background: #ff2040;
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.4);
+        }
+        .challenge-icon {
+            font-size: 2.5rem;
+        }
+        .hint-box {
+            background: rgba(0, 255, 65, 0.05);
+            border-left: 3px solid var(--hacker-green);
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .terminal-box {
+            background: #0d0d0d;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+        }
+        .terminal-box pre {
+            color: var(--hacker-green);
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .flag-input {
+            background: #111;
+            border: 2px solid #333;
+            color: var(--hacker-green);
+            border-radius: 8px;
+        }
+        .flag-input:focus {
+            border-color: var(--hacker-green);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+            background: #111;
+            color: var(--hacker-green);
+        }
+        .objective-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #222;
+        }
+        .objective-list li:last-child {
+            border-bottom: none;
+        }
+        footer {
+            border-top: 1px solid #222;
+            color: #555;
+            margin-top: 60px;
+        }
+        .glow-text {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 5px rgba(0, 255, 65, 0.5); }
+            to { text-shadow: 0 0 20px rgba(0, 255, 65, 0.8), 0 0 30px rgba(0, 255, 65, 0.4); }
+        }
+        .typing::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .vuln-form input, .vuln-form textarea, .vuln-form select {
+            background: #111;
+            border: 1px solid #333;
+            color: #eee;
+            border-radius: 6px;
+        }
+        .vuln-form input:focus, .vuln-form textarea:focus {
+            border-color: var(--hacker-green);
+            box-shadow: 0 0 8px rgba(0, 255, 65, 0.2);
+            background: #111;
+            color: #eee;
+        }
+        .result-box {
+            background: #0d0d0d;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .result-box.success {
+            border-color: var(--hacker-green);
+        }
+        .result-box.error {
+            border-color: var(--hacker-red);
+        }
+        table.hack-table {
+            background: #111;
+        }
+        table.hack-table th {
+            background: var(--hacker-gray);
+            color: var(--hacker-green);
+            border-color: #333;
+        }
+        table.hack-table td {
+            border-color: #222;
+            color: #ccc;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-skull-crossbones me-2"></i>EthicalHack Labs
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/scoreboard"><i class="fas fa-flag me-1"></i>Scoreboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-crosshairs me-1"></i>Challenges
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            {% for ch in challenges if challenges is defined %}
+                            <li><a class="dropdown-item" href="{{ ch.url }}">{{ ch.icon }} {{ ch.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Flag Submission Modal -->
+    <div class="modal fade" id="flagModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--hacker-gray); border: 1px solid var(--hacker-green);">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title terminal-header"><i class="fas fa-flag me-2"></i>Submit Flag</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="flagInput" class="form-control flag-input" placeholder="FLAG{...}" autocomplete="off">
+                    <div id="flagResult" class="mt-3" style="display:none;"></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-submit-flag" onclick="submitFlag()">
+                        <i class="fas fa-paper-plane me-1"></i>Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-3">
+        <small>EthicalHack Labs v1.0 | For educational purposes only | <i class="fas fa-shield-halved"></i> Hack responsibly</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function submitFlag() {
+            const flag = document.getElementById('flagInput').value;
+            const resultDiv = document.getElementById('flagResult');
+            fetch('/submit-flag', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: `flag=${encodeURIComponent(flag)}`
+            })
+            .then(r => r.json())
+            .then(data => {
+                resultDiv.style.display = 'block';
+                if (data.success) {
+                    resultDiv.innerHTML = `<div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>${data.message}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="alert alert-danger"><i class="fas fa-times-circle me-2"></i>${data.message}</div>`;
+                }
+            });
+        }
+        document.getElementById('flagInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') submitFlag();
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

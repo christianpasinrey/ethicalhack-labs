@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Crypto - Hash Cracking{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/challenge/crypto" style="color: var(--hacker-green);">Crypto</a></li>
+        <li class="breadcrumb-item active">Hash Cracking</li>
+    </ol>
+</nav>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-challenge p-4">
+            <h4 class="terminal-header mb-3"><i class="fas fa-hashtag me-2"></i>MD5 Hash Cracking</h4>
+            <p class="text-secondary">Crack these MD5 hashes to reveal the secrets!</p>
+
+            {% for h in hashes %}
+            <div class="result-box mb-3">
+                <p class="mb-1"><strong>Hash #{{ loop.index }}:</strong></p>
+                <code style="color: var(--hacker-green); font-size: 0.95rem;">{{ h.hash }}</code>
+                <br><small class="text-muted"><i class="fas fa-lightbulb me-1"></i>{{ h.hint }}</small>
+            </div>
+            {% endfor %}
+
+            <form class="vuln-form mt-4" onsubmit="verifyAnswer(event, 'hash')">
+                <div class="input-group">
+                    <input type="text" id="hash-answer" class="form-control flag-input" placeholder="Enter the flag (from hash #3)...">
+                    <button class="btn btn-hack" type="submit"><i class="fas fa-check me-1"></i>Verify</button>
+                </div>
+                <div id="hash-result" class="mt-2"></div>
+            </form>
+        </div>
+        <div class="hint-box mt-3">
+            <small><i class="fas fa-lightbulb me-2"></i>Online MD5 crackers: CrackStation, hashes.org, etc.</small>
+        </div>
+        <div class="hint-box">
+            <small><i class="fas fa-terminal me-2"></i>Or use hashcat / john the ripper for offline cracking</small>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function verifyAnswer(e, challenge) {
+    e.preventDefault();
+    const answer = document.getElementById(challenge + '-answer').value;
+    fetch('/challenge/crypto/verify', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `answer=${encodeURIComponent(answer)}&challenge=${challenge}`
+    })
+    .then(r => r.json())
+    .then(data => {
+        const div = document.getElementById(challenge + '-result');
+        div.innerHTML = data.success
+            ? `<div class="alert alert-success">${data.message}</div>`
+            : `<div class="alert alert-danger">${data.message}</div>`;
+    });
+}
+</script>
+{% endblock %}
